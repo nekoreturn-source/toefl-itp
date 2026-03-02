@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TOEFL ITP Advanced Simulation</title>
+<style>
+body { font-family: Arial; margin: 30px; background:#f4f6f9; }
+h2 { color:#1a237e; }
+.question { margin-bottom:20px; padding:15px; background:white; border-radius:8px; }
+button { padding:10px 20px; font-size:16px; background:#1a237e; color:white; border:none; border-radius:6px; }
+.result { font-size:20px; margin-top:20px; font-weight:bold; }
+.explanation { margin:8px 0; padding:8px; background:#e8f5e9; border-radius:5px; }
+.timer { font-size:18px; font-weight:bold; color:#b71c1c; margin-bottom:20px; }
+</style>
+</head>
+<body>
+
+<h2>TOEFL ITP Advanced Simulation Test</h2>
+<div class="timer" id="timer">Time Remaining: 30:00</div>
+
+<form id="quizForm">
+
+<div class="question">
+1. Not until the early twentieth century ____ the full implications.
+<br>
+<input type="radio" name="q1" value="A"> A. scientists understood<br>
+<input type="radio" name="q1" value="B"> B. did scientists understand<br>
+<input type="radio" name="q1" value="C"> C. scientists had understood<br>
+<input type="radio" name="q1" value="D"> D. had scientists understood<br>
+</div>
+
+<div class="question">
+2. Had the committee been aware of the risk, they ____ the proposal.
+<br>
+<input type="radio" name="q2" value="A"> A. reject<br>
+<input type="radio" name="q2" value="B"> B. would reject<br>
+<input type="radio" name="q2" value="C"> C. would have rejected<br>
+<input type="radio" name="q2" value="D"> D. rejected<br>
+</div>
+
+<div class="question">
+3. The professor demanded that the research ____ revised immediately.
+<br>
+<input type="radio" name="q3" value="A"> A. is<br>
+<input type="radio" name="q3" value="B"> B. be<br>
+<input type="radio" name="q3" value="C"> C. was<br>
+<input type="radio" name="q3" value="D"> D. being<br>
+</div>
+
+<div class="question">
+4. Rarely ____ such a comprehensive study conducted.
+<br>
+<input type="radio" name="q4" value="A"> A. has been<br>
+<input type="radio" name="q4" value="B"> B. have been<br>
+<input type="radio" name="q4" value="C"> C. was<br>
+<input type="radio" name="q4" value="D"> D. did<br>
+</div>
+
+<div class="question">
+5. The more advanced the technology, ____ the cost of implementation.
+<br>
+<input type="radio" name="q5" value="A"> A. higher<br>
+<input type="radio" name="q5" value="B"> B. the higher<br>
+<input type="radio" name="q5" value="C"> C. the highest<br>
+<input type="radio" name="q5" value="D"> D. more high<br>
+</div>
+
+<button type="button" onclick="calculateScore()">Submit Test</button>
+
+</form>
+
+<div class="result" id="result"></div>
+<div id="review"></div>
+
+<script>
+let time = 1800;
+let timer = setInterval(function(){
+let minutes = Math.floor(time/60);
+let seconds = time%60;
+document.getElementById("timer").innerHTML =
+"Time Remaining: " + minutes + ":" + (seconds<10?"0":"") + seconds;
+time--;
+if(time<0){
+clearInterval(timer);
+calculateScore();
+}
+},1000);
+
+function calculateScore(){
+clearInterval(timer);
+
+let answers = {
+q1:"B",
+q2:"C",
+q3:"B",
+q4:"A",
+q5:"B"
+};
+
+let score=0;
+let total=5;
+let review="";
+
+for(let key in answers){
+let selected=document.querySelector('input[name="'+key+'"]:checked');
+if(selected){
+if(selected.value===answers[key]){
+score++;
+review+="<div class='explanation'>"+key.toUpperCase()+": Correct ✅</div>";
+}else{
+review+="<div class='explanation'>"+key.toUpperCase()+": Incorrect ❌ — Correct answer: "+answers[key]+"</div>";
+}
+}else{
+review+="<div class='explanation'>"+key.toUpperCase()+": Not answered ❌ — Correct answer: "+answers[key]+"</div>";
+}
+}
+
+let scaled = 310 + (score/total)*367;
+
+document.getElementById("result").innerHTML =
+"Raw Score: "+score+"/"+total+
+"<br>Predicted TOEFL ITP Score: "+Math.round(scaled);
+
+document.getElementById("review").innerHTML=review;
+}
+</script>
+
+</body>
+  </html>
